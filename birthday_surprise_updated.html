@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21142f">
+<title>A Little Birthday Surprise 💗</title>
+<style>
+:root{--pink:#ff9dbb;--cream:#fff5ee;--gold:#ffd98a;--ink:#25172f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 20% 15%,#58305d 0,transparent 35%),radial-gradient(circle at 85% 85%,#743a57 0,transparent 32%),linear-gradient(145deg,#160f27,#30203e 55%,#1c132d);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
+.wrap{width:min(92%,540px);margin:auto;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:34px 0;position:relative}
+.panel{width:100%;text-align:center;position:relative;z-index:1;padding:30px 22px;border:1px solid #ffffff30;border-radius:28px;background:linear-gradient(145deg,#ffffff13,#ffffff08);box-shadow:0 24px 80px #09051170;backdrop-filter:blur(8px)}
+.kicker{font:600 11px/1.5 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(34px,9vw,54px);line-height:1.04;margin:14px 0;color:#fff5f3;font-weight:normal}
+.sub{font:14px/1.7 Arial,sans-serif;color:#eadbe9;max-width:360px;margin:0 auto 22px}
+button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(110deg,#ff9dbb,#ffd98a);color:#321d35;font-weight:700;font-size:14px;letter-spacing:.3px;box-shadow:0 8px 25px #ff9dbb38;cursor:pointer;transition:transform .2s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+.small{font:12px/1.6 Arial,sans-serif;color:#cdbbd0;margin-top:17px}
+.screen{display:none;animation:appear .7s ease both}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.envelope{width:180px;height:118px;margin:28px auto 30px;position:relative;background:#f7b3c8;border-radius:9px;box-shadow:0 15px 30px #100b1d55;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#ffd4df;clip-path:polygon(0 0,50% 57%,100% 0);border-radius:9px 9px 0 0}
+.envelope:after{content:"";position:absolute;inset:0;background:#ed8fac;clip-path:polygon(0 100%,0 0,50% 57%,100% 0,100% 100%);border-radius:0 0 9px 9px}
+.seal{position:absolute;z-index:2;left:50%;top:57%;transform:translate(-50%,-50%);font-size:28px}
+.cake{font-size:84px;margin:18px 0 5px;filter:drop-shadow(0 10px 15px #0005)}
+.candles{display:flex;justify-content:center;gap:18px;margin:0 auto 12px}
+.candle{font-size:28px;border:1px solid #ffffff25;border-radius:14px;background:#ffffff12;padding:9px 12px;cursor:pointer}
+.candle.out{opacity:.35;filter:grayscale(1)}
+.hint{font:12px/1.6 Arial,sans-serif;color:#e7cfe1;margin:10px 0 22px}
+.gift{font-size:100px;margin:15px 0 20px;cursor:pointer;display:inline-block;filter:drop-shadow(0 14px 18px #0005);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.letter{margin:22px 0 24px;padding:22px 18px;text-align:left;background:#fff6ee;color:#493347;border-radius:18px;box-shadow:0 12px 30px #08041155;line-height:1.8;font-size:16px}
+.letter .sign{font-style:italic;text-align:right;margin-top:16px;color:#9c5474}
+.divider{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+.footer{font:10px Arial,sans-serif;letter-spacing:2px;color:#c6a9c6;margin-top:20px}
+.confetti{position:fixed;top:-20px;z-index:4;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(min-width:600px){.panel{padding:42px 38px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="panel">
+  <section class="screen active" id="one">
+    <div class="kicker">A little surprise, made with love</div>
+    <div class="envelope" role="button" tabindex="0" aria-label="Open the envelope" onclick="show('two')" onkeydown="if(event.key==='Enter'||event.key===' ')show('two')"><span class="seal">💌</span></div>
+    <h1>For my<br>brother by bond</h1>
+    <p class="sub">A tiny birthday surprise for someone who became family in his own special way.</p>
+    <button onclick="show('two')">Open your letter ✨</button>
+    <div class="small">Psst… your surprise is waiting inside</div>
+  </section>
+
+  <section class="screen" id="two">
+    <div class="kicker">Make a birthday wish</div>
+    <h1>Happy Birthday!</h1>
+    <div class="cake">🎂</div>
+    <p class="sub">Tap each candle to blow it out. Make a wish with every little flame!</p>
+    <div class="candles">
+      <button class="candle" aria-label="Blow out candle 1" onclick="blow(this)">🕯️</button>
+      <button class="candle" aria-label="Blow out candle 2" onclick="blow(this)">🕯️</button>
+      <button class="candle" aria-label="Blow out candle 3" onclick="blow(this)">🕯️</button>
+    </div>
+    <div class="hint" id="candleHint">3 little wishes left ✨</div>
+    <button id="nextCake" onclick="show('three')" disabled style="opacity:.45">Continue to your gift 🎁</button>
+  </section>
+
+  <section class="screen" id="three">
+    <div class="kicker">One more thing…</div>
+    <h1>A gift for you</h1>
+    <p class="sub">Every good brother deserves a little birthday magic.</p>
+    <div class="gift" role="button" tabindex="0" aria-label="Open the gift" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' ')openGift()">🎁</div>
+    <button onclick="openGift()">Tap to unwrap your gift</button>
+    <div class="small">It's not expensive. It's made of words and wishes 💗</div>
+  </section>
+
+  <section class="screen" id="four">
+    <div class="kicker">A note from your sister</div>
+    <h1>To my favourite human</h1>
+    <div class="divider"></div>
+    <div class="letter">
+      Happy Birthday, bro! 🥳💗<br><br>
+      We may not be siblings by blood, but that doesn't make our bond any less special. I'm genuinely grateful that life brought you into my world. Thank you for being a part of my story and for giving me another reason to smile.<br><br>
+      May God always bless you with good health, happiness, peace, success, and endless reasons to smile. May all your beautiful dreams come true, and may this new year of your life bring you more joy than you can imagine.<br><br>
+      No matter how far life takes us, you'll always have a sister cheering for you. Stay happy, stay kind, and never stop being you.
+      <div class="sign">With lots of love,<br>Your sister 💗</div>
+    </div>
+    <div class="kicker">Once again, happy birthday!</div>
+    <div style="font-size:25px;margin:15px 0">🎂 ✨ 🎈 💝</div>
+    <button onclick="replay()">Replay your surprise ↻</button>
+  </section>
+  <div class="footer">MADE JUST FOR YOU • WITH LOVE</div>
+</main>
+</div>
+<script>
+let candlesLeft=3;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='four')celebrate();window.scrollTo({top:0,behavior:'smooth'})}
+function blow(el){if(el.classList.contains('out'))return;el.classList.add('out');el.textContent='♡';candlesLeft--;document.getElementById('candleHint').textContent=candlesLeft?candlesLeft+' little wishes left ✨':'All wishes sent to the universe! 💫';if(candlesLeft===0){let b=document.getElementById('nextCake');b.disabled=false;b.style.opacity='1';b.textContent='Your gift is waiting 🎁'}}
+function openGift(){celebrate();show('four')}
+function replay(){candlesLeft=3;document.querySelectorAll('.candle').forEach(c=>{c.classList.remove('out');c.textContent='🕯️'});let b=document.getElementById('nextCake');b.disabled=true;b.style.opacity='.45';b.textContent='Continue to your gift 🎁';document.getElementById('candleHint').textContent='3 little wishes left ✨';show('one')}
+function celebrate(){const pieces=['💗','✨','🌸','💛','🎉'];for(let i=0;i<28;i++){let e=document.createElement('span');e.className='confetti';e.textContent=pieces[Math.floor(Math.random()*pieces.length)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(3+Math.random()*3)+'s';e.style.fontSize=(14+Math.random()*15)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+</script>
+</body>
+</html>
