@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Bro!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;background:linear-gradient(135deg,#170d35,#3b1b61,#a34b83);color:#fff;display:grid;place-items:center;padding:20px;text-align:center}
+.panel{width:min(100%,520px);background:#ffffff16;border:1px solid #ffffff40;border-radius:26px;padding:28px 22px;box-shadow:0 18px 55px #0005;backdrop-filter:blur(8px)}
+h1{font-size:clamp(2rem,8vw,3rem);margin:10px 0;color:#ffe2a9}
+p{font-size:1.08rem;line-height:1.6}
+button{border:0;border-radius:999px;padding:13px 22px;margin:9px;background:#ffe2a9;color:#321847;font-weight:bold;font-size:1rem;cursor:pointer}
+button:active{transform:scale(.97)}
+.hidden{display:none}
+.envelope{font-size:90px;cursor:pointer;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.cake{font-size:100px;margin:12px}
+.candles{font-size:35px;letter-spacing:8px}
+.gift{font-size:100px;cursor:pointer}
+.note{background:#fff9e9;color:#422b48;border-radius:18px;padding:22px;margin-top:18px;line-height:1.7}
+.sparkle{font-size:25px}
+</style>
+</head>
+<body>
+<main class="panel">
+<section id="start">
+<div class="sparkle">✨ 💗 ✨</div>
+<div class="envelope" onclick="openCard()">💌</div>
+<h1>A little surprise!</h1>
+<p>Someone special has a birthday today…</p>
+<button onclick="openCard()">Tap to open your gift</button>
+</section>
+
+<section id="birthday" class="hidden">
+<div class="sparkle">🎉 🎈 🎉</div>
+<h1>Happy Birthday, Bro!</h1>
+<p>Make a wish and tap the candles to blow them out!</p>
+<div class="cake">🎂</div>
+<div class="candles" id="candles" onclick="blowCandles()">🕯️ 🕯️ 🕯️</div>
+<p id="hint">Tap the candles!</p>
+<button onclick="showGift()">Continue to your gift 🎁</button>
+</section>
+
+<section id="present" class="hidden">
+<h1>Your present is waiting!</h1>
+<p>Tap the gift box to open it.</p>
+<div class="gift" onclick="openGift()">🎁</div>
+</section>
+
+<section id="message" class="hidden">
+<div class="sparkle">🌟 🎊 🌟</div>
+<h1>Happy Birthday, Bro!</h1>
+<div class="note">
+<p>To my partner in fun, my forever teammate, and the person who makes ordinary days less boring — happy birthday!</p>
+<p>May Allah bless you with happiness, good health, success, and endless reasons to smile. Keep shining and never stop being you.</p>
+<p><strong>Lots of love from your sibling! 💗</strong></p>
+</div>
+<button onclick="location.reload()">Replay the surprise ↻</button>
+</section>
+</main>
+<script>
+function show(id){['start','birthday','present','message'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function openCard(){show('birthday')}
+function blowCandles(){document.getElementById('candles').textContent='💨 💨 💨';document.getElementById('hint').textContent='Wish made! May it come true! ✨'}
+function showGift(){show('present')}
+function openGift(){show('message')}
+</script>
+</body>
+</html>
